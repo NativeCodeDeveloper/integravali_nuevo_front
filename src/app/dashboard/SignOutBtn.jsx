@@ -1,9 +1,11 @@
 "use client";
 
 import { useClerk } from "@clerk/nextjs";
+import { CLERK_TEMPORARILY_DISABLED } from "@/lib/clerk-disabled";
 
 export default function SignOutBtn() {
     const { signOut } = useClerk();
+    if (CLERK_TEMPORARILY_DISABLED) return null;
 
     return (
         <button

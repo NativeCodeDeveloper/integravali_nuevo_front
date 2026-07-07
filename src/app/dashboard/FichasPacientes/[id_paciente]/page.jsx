@@ -23,6 +23,7 @@ import {
     canAccessRecetasEnFicha,
     getDashboardRoleFromUser,
 } from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED, TEMPORARY_DASHBOARD_USER } from "@/lib/clerk-disabled";
 
 
 function parsearDatosDinamicos(datos) {
@@ -144,7 +145,8 @@ function sanitizarNombreArchivo(valor) {
 export default function Paciente() {
 
     const {id_paciente} = useParams();
-    const { user } = useUser();
+    const { user: clerkUser } = useUser();
+    const user = CLERK_TEMPORARILY_DISABLED ? TEMPORARY_DASHBOARD_USER : clerkUser;
     const [detallePaciente, setDetallePaciente] = useState([])
     const API = process.env.NEXT_PUBLIC_API_URL;
     const router = useRouter();

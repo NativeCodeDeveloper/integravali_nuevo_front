@@ -1,12 +1,17 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { canAccessDashboardPath, getDashboardRoleFromClaims } from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED } from "@/lib/clerk-disabled";
 
 const isDashboardRoute = createRouteMatcher(["/dashboard(.*)"]);
 const isDashboardApiRoute = createRouteMatcher(["/api/dashboard(.*)"]);
 const SUBSCRIPTION_CANCELLED_PATH = "/dashboard/suscripcion-cancelada";
 
 export default clerkMiddleware(async (auth, req) => {
+  if (CLERK_TEMPORARILY_DISABLED) {
+    return NextResponse.next();
+  }
+
   if (!isDashboardRoute(req) && !isDashboardApiRoute(req)) {
     return NextResponse.next();
   }

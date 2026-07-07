@@ -39,6 +39,7 @@ import { getStateTokens } from "@/lib/designTokens";
 import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { canAccessFichasClinicas, getDashboardRoleFromUser } from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED, TEMPORARY_DASHBOARD_USER } from "@/lib/clerk-disabled";
 
 const ACCIONES_ESTADO = [
   { valor: "confirmada", etiqueta: "Confirmar" },
@@ -63,7 +64,9 @@ function getEstadoActionStyle(estado) {
 // ─── Sección de información (solo lectura) ────────────────────────────────────
 function InfoSection({ reserva, start, end, formatHora, formatFechaLarga }) {
   const router = useRouter();
-  const { user, isLoaded } = useUser();
+  const { user: clerkUser, isLoaded: clerkLoaded } = useUser();
+  const user = CLERK_TEMPORARILY_DISABLED ? TEMPORARY_DASHBOARD_USER : clerkUser;
+  const isLoaded = CLERK_TEMPORARILY_DISABLED ? true : clerkLoaded;
   const dashboardRole = getDashboardRoleFromUser(user);
   const canSeeFichasClinicas = isLoaded && canAccessFichasClinicas(dashboardRole);
   const nombre = (reserva?.nombrePaciente ?? "").trim();

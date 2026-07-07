@@ -6,10 +6,7 @@ import Image from "next/image";
 import { Facebook, Globe, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Shield, Lock, Twitter, Youtube } from "lucide-react";
 
 const navLinks = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Testimonios", href: "#testimonios" },
-  { label: "Agendar hora", href: "/agendaProfesionales" },
+  { label: "Agendar hora", href: "/" },
 ];
 
 function normalizeWhatsAppNumber(phone) {

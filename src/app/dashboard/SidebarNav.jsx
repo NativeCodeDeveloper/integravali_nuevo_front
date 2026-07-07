@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import UserMenu from "./UserMenu";
 import { getDashboardRoleFromUser, getVisibleDashboardSections } from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED, TEMPORARY_DASHBOARD_USER } from "@/lib/clerk-disabled";
 
 const ICONS = {
   home: (
@@ -202,7 +203,9 @@ function NavAccordion({ id, label, icon, children, openAccordions, onToggle }) {
 
 export default function SidebarNav() {
   const pathname = usePathname();
-  const { user, isLoaded } = useUser();
+  const { user: clerkUser, isLoaded: clerkLoaded } = useUser();
+  const user = CLERK_TEMPORARILY_DISABLED ? TEMPORARY_DASHBOARD_USER : clerkUser;
+  const isLoaded = CLERK_TEMPORARILY_DISABLED ? true : clerkLoaded;
   const role = getDashboardRoleFromUser(user);
   const sections = useMemo(() => getVisibleDashboardSections(role), [role]);
 

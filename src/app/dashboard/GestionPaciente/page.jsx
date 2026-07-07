@@ -17,7 +17,7 @@ import { RutInput } from "@/Componentes/RutInput";
 import { PhoneInput } from "@/Componentes/PhoneInput";
 import { formatRut, cleanRut } from "@/lib/designTokens";
 
-
+//
 export default function GestionPaciente() {
 
     const API = process.env.NEXT_PUBLIC_API_URL;

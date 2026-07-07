@@ -17,6 +17,7 @@ import { RutInput } from "@/Componentes/RutInput";
 import { PhoneInput } from "@/Componentes/PhoneInput";
 import { formatRut } from "@/lib/designTokens";
 import {canAccessFichasClinicas, getDashboardRoleFromUser} from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED, TEMPORARY_DASHBOARD_USER } from "@/lib/clerk-disabled";
 
 
 
@@ -29,7 +30,9 @@ export default function Paciente(){
     const [detallePaciente, setDetallePaciente] = useState([])
     const API = process.env.NEXT_PUBLIC_API_URL;
     const router = useRouter();
-    const {user, isLoaded} = useUser();
+    const {user: clerkUser, isLoaded: clerkLoaded} = useUser();
+    const user = CLERK_TEMPORARILY_DISABLED ? TEMPORARY_DASHBOARD_USER : clerkUser;
+    const isLoaded = CLERK_TEMPORARILY_DISABLED ? true : clerkLoaded;
     const dashboardRole = getDashboardRoleFromUser(user);
     const canSeeFichasClinicas = isLoaded && canAccessFichasClinicas(dashboardRole);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);

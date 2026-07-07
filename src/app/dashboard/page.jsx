@@ -8,6 +8,7 @@ import {useUser} from "@clerk/nextjs";
 import {Calendar28} from "@/Componentes/shadcnCalendarSelector";
 import {InfoButton} from "@/Componentes/InfoButton";
 import {canAccessFichasClinicas, getDashboardRoleFromUser} from "@/lib/dashboard-access";
+import { CLERK_TEMPORARILY_DISABLED, TEMPORARY_DASHBOARD_USER } from "@/lib/clerk-disabled";
 
 import {
     Table,
@@ -40,7 +41,9 @@ const STORAGE_KEYS = {
 export default function AgendaCitas() {
     const API = process.env.NEXT_PUBLIC_API_URL;
     const router = useRouter();
-    const {user, isLoaded} = useUser();
+    const {user: clerkUser, isLoaded: clerkLoaded} = useUser();
+    const user = CLERK_TEMPORARILY_DISABLED ? TEMPORARY_DASHBOARD_USER : clerkUser;
+    const isLoaded = CLERK_TEMPORARILY_DISABLED ? true : clerkLoaded;
     const dashboardRole = getDashboardRoleFromUser(user);
     const canSeeFichasClinicas = isLoaded && canAccessFichasClinicas(dashboardRole);
     const [dataLista, setdataLista] = useState([]);

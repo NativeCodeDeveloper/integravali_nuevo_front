@@ -9,6 +9,12 @@ export default function AgendaProfesionales() {
   const router = useRouter();
   const [listaProfesionales, setListaProfesionales] = useState([]);
 
+  function obtenerColorTarjeta(index) {
+    if (index % 3 === 0) return "bg-[#1ea7b1]";
+    if (index % 3 === 1) return "bg-[#69b76d]";
+    return "bg-[#9bc915]";
+  }
+
   function irAgendaProfesional(id_profesional) {
     router.push(`/agendaEspecificaProfersional/${id_profesional}`);
   }
@@ -36,65 +42,62 @@ export default function AgendaProfesionales() {
   }, []);
 
   return (
-    <div className="bg-[#f8f9fa] min-h-screen pt-32 pb-32 text-slate-900 font-sans">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
-
-        {/* Usable Header Block */}
-        <div className="max-w-3xl mb-12 lg:mb-16 animate-reveal-up border-b border-slate-200 pb-10">
-          <span className="text-sm font-bold tracking-widest text-indigo-600 uppercase mb-4 block">
-            Paso 1: Selección de Especialista
-          </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Reserva de Sesiones
-          </h1>
-          <p className="text-slate-600 text-lg md:text-xl font-light leading-relaxed">
-            Selecciona el profesional de tu preferencia para acceder a su calendario y agendar tu próxima evaluación en tiempo real.
-          </p>
+    <main className="min-h-screen bg-[linear-gradient(180deg,#eef8f7_0%,#ffffff_28%,#f7fbf5_100%)] px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-[2rem] border border-[#d2ece6] bg-white/90 p-6 shadow-[0_20px_60px_rgba(71,150,150,0.16)] backdrop-blur sm:p-8 lg:p-10">
+        <div className="flex flex-col gap-4 border-b border-[#cfe7e2] pb-6">
+          <div className="flex items-center gap-3">
+            <span className="h-3 w-3 rounded-full bg-[#1ea7b1]" />
+            <span className="h-3 w-3 rounded-full bg-[#69b76d]" />
+            <span className="h-3 w-3 rounded-full bg-[#9bc915]" />
+          </div>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#5f9b9d]">
+                Integravali
+              </p>
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#2f5f63] sm:text-4xl">
+                Selecciona al profesional con quien quieres agendar
+              </h1>
+            </div>
+          </div>
         </div>
 
-        {/* Structured Grid Layout for better UX */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 animate-reveal-up-delay">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {listaProfesionales.map((profesional, index) => (
             <button
               key={profesional.id_profesional}
-              style={{ animationDelay: `${index * 50}ms` }}
+              type="button"
               onClick={() => irAgendaProfesional(profesional.id_profesional)}
-              className="group flex flex-col text-left transition-transform duration-300 hover:-translate-y-1 w-full"
+              className="group flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#d8eeea] bg-white p-6 text-left shadow-[0_18px_36px_rgba(75,139,137,0.10)] transition duration-300 hover:-translate-y-1 hover:border-[#7dc0ba] hover:shadow-[0_24px_48px_rgba(75,139,137,0.18)]"
             >
-
-              {/* Functional Clean Card */}
-              <div className="w-full bg-white rounded-3xl p-8 flex flex-col justify-between h-full border border-slate-200 hover:border-indigo-600 hover:shadow-lg transition-all duration-300">
-                <div>
-                  {/* Avatar initial block */}
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-xl font-bold text-indigo-600 mb-6 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
-                    {profesional.nombreProfesional?.charAt(0)}
-                  </div>
-
-                  <h2 className="text-xl font-bold text-slate-900 leading-tight mb-3">
-                    {profesional.nombreProfesional}
-                  </h2>
-                  <p className="line-clamp-3 text-sm font-light leading-relaxed text-slate-500">
-                    {profesional.descripcionProfesional || "Especialista en medicina metabólica y control clínico."}
-                  </p>
+              <div className="space-y-5">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="inline-flex rounded-full bg-[#edf8f6] px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-[#4f989b]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={`h-11 w-11 rounded-2xl ${obtenerColorTarjeta(index)}`} />
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[15px] font-bold text-indigo-600 group-hover:text-indigo-800 transition-colors">
-                    Ver Calendario
-                  </span>
-                  <div className="rounded-full bg-indigo-50 p-2 group-hover:bg-indigo-100 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-indigo-600 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
+                <div>
+                  <h2 className="text-2xl font-semibold leading-tight text-[#234b51]">
+                    {profesional.nombreProfesional}
+                  </h2>
+                  <p className="mt-3 text-base font-medium text-[#63979a]">
+                    {profesional.descripcionProfesional || "Profesional Integravali"}
+                  </p>
                 </div>
               </div>
 
+              <div className="mt-8 flex items-center justify-between rounded-2xl bg-[#5eaaaf] px-4 py-3 text-white transition duration-300 group-hover:bg-[#4a999e]">
+                <span className="text-sm font-semibold uppercase tracking-[0.18em]">
+                  Ir a su agenda
+                </span>
+                <span className="text-2xl leading-none">↗</span>
+              </div>
             </button>
           ))}
         </div>
-
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

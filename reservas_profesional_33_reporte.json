@@ -1,0 +1,34 @@
+{
+  "totalSourceRows": 66,
+  "insertedRows": 64,
+  "duplicateRows": 2,
+  "destinationProfessionalId": "33",
+  "duplicates": [
+    {
+      "key": "138693007|2026-05-20|09:00:00|2026-05-20|09:45:00",
+      "omittedId": "269",
+      "omittedRut": "138693007",
+      "omittedDate": "2026-05-20",
+      "omittedTime": "09:00:00",
+      "omittedState": "pendiente pago",
+      "keptId": "268",
+      "keptRut": "138693007",
+      "keptDate": "2026-05-20",
+      "keptTime": "09:00:00",
+      "keptState": "pendiente pago"
+    },
+    {
+      "key": "138693007|2026-05-20|09:00:00|2026-05-20|09:45:00",
+      "omittedId": "268",
+      "omittedRut": "138693007",
+      "omittedDate": "2026-05-20",
+      "omittedTime": "09:00:00",
+      "omittedState": "pendiente pago",
+      "keptId": "270",
+      "keptRut": "138693007",
+      "keptDate": "2026-05-20",
+      "keptTime": "09:00:00",
+      "keptState": "finalizado"
+    }
+  ]
+}

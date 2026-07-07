@@ -1,0 +1,168 @@
+{
+  "totalSourceRows": 65,
+  "uniqueRows": 52,
+  "duplicateRows": 13,
+  "fileStats": [
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 2.sql",
+      "rows": 1
+    },
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "rows": 7
+    },
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 6.sql",
+      "rows": 1
+    },
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "rows": 7
+    },
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 4.sql",
+      "rows": 15
+    },
+    {
+      "file": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 3.sql",
+      "rows": 1
+    },
+    {
+      "file": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "rows": 33
+    }
+  ],
+  "duplicates": [
+    {
+      "rut": "191684087",
+      "normalizedRut": "191684087",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "skippedId": "520",
+      "skippedName": "Daniel sepulveda",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 2.sql",
+      "keptId": "510",
+      "keptName": "daniel sepulveda"
+    },
+    {
+      "rut": "191684087",
+      "normalizedRut": "191684087",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "skippedId": "520",
+      "skippedName": "Daniel sepulveda",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 2.sql",
+      "keptId": "510",
+      "keptName": "daniel sepulveda"
+    },
+    {
+      "rut": "191684987",
+      "normalizedRut": "191684987",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "skippedId": "521",
+      "skippedName": "Daniel sepulveda",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "keptId": "521",
+      "keptName": "Daniel sepulveda"
+    },
+    {
+      "rut": "270861490",
+      "normalizedRut": "270861490",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "skippedId": "522",
+      "skippedName": "Thomas Ignacio Atenas Solis",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "keptId": "522",
+      "keptName": "Thomas Ignacio Atenas Solis"
+    },
+    {
+      "rut": "253035927",
+      "normalizedRut": "253035927",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "skippedId": "523",
+      "skippedName": "Vincer Quesada",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "keptId": "523",
+      "keptName": "Vincer Quesada"
+    },
+    {
+      "rut": "187091233",
+      "normalizedRut": "187091233",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "skippedId": "524",
+      "skippedName": "Ricardo Pallacán",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2.sql",
+      "keptId": "524",
+      "keptName": "Ricardo Pallacán"
+    },
+    {
+      "rut": "191695879",
+      "normalizedRut": "191695879",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 4.sql",
+      "skippedId": "492",
+      "skippedName": "Nicolas Machuca Carrasco",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "keptId": "525",
+      "keptName": "Nicolas Pruebas"
+    },
+    {
+      "rut": "151374123",
+      "normalizedRut": "151374123",
+      "skippedSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 3.sql",
+      "skippedId": "525",
+      "skippedName": "ELENA  ROJAS GARRIDO",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 4.sql",
+      "keptId": "509",
+      "keptName": "Elena  Rojas Garrido"
+    },
+    {
+      "rut": "11.111.111-1",
+      "normalizedRut": "111111111",
+      "skippedSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "skippedId": "491",
+      "skippedName": "Paciente Prueba Backend",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 4.sql",
+      "keptId": "491",
+      "keptName": "Paciente Prueba Backend"
+    },
+    {
+      "rut": "191695879",
+      "normalizedRut": "191695879",
+      "skippedSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "skippedId": "492",
+      "skippedName": "Nicolas Machuca Carrasco",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "keptId": "525",
+      "keptName": "Nicolas Pruebas"
+    },
+    {
+      "rut": "222222222",
+      "normalizedRut": "222222222",
+      "skippedSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "skippedId": "497",
+      "skippedName": "asdasd asdasd",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 4.sql",
+      "keptId": "497",
+      "keptName": "asdasd asdasd"
+    },
+    {
+      "rut": "191695879",
+      "normalizedRut": "191695879",
+      "skippedSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "skippedId": "515",
+      "skippedName": "NICOLA MACHUCA",
+      "keptSource": "/Users/nicolas/Desktop/Copia de pacienteDatos-2 5.sql",
+      "keptId": "525",
+      "keptName": "Nicolas Pruebas"
+    },
+    {
+      "rut": "279364287",
+      "normalizedRut": "279364287",
+      "skippedSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "skippedId": "528",
+      "skippedName": "JULIAN ALONSO SAZO RODRIGUEZ",
+      "keptSource": "/Users/nicolas/Desktop/pacienteDatos-2.sql",
+      "keptId": "522",
+      "keptName": "JULIAN ALONSO SAZO RODRIGUEZ"
+    }
+  ],
+  "outputFile": "/Users/nicolas/Documents/proyectos/AgendaClinica/Multiple/integravaliNuevo/pacientes_unicos_insert.sql"
+}
